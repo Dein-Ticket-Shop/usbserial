@@ -38,3 +38,4 @@ local.properties
 **/.idea/assetWizardSettings.xml
 example/ios/Podfile
 example/ios/Podfile.lock
+/android/.cxx

@@ -208,7 +208,7 @@ public class UsbSerialPlugin implements FlutterPlugin, MethodCallHandler, EventC
 
             if (serialDeviceDevice != null) {
                 int interfaceId = m_InterfaceId++;
-                UsbSerialPortAdapter adapter = new UsbSerialPortAdapter(m_Messenger, interfaceId, connection, serialDeviceDevice);
+                UsbSerialPortAdapter adapter = new UsbSerialPortAdapter(m_Messenger, interfaceId, device, connection, serialDeviceDevice);
                 result.success(adapter.getMethodChannelName());
                 Log.d(TAG, "success.");
                 return;
