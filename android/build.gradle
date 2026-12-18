@@ -35,11 +35,17 @@ android {
     namespace 'dev.bessems.usbserial'
 
     defaultConfig {
-        minSdkVersion 16
+        minSdkVersion 21
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
     lintOptions {
         disable 'InvalidPackage'
+    }
+    ndkVersion = flutter.ndkVersion
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

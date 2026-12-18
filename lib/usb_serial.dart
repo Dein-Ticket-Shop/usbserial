@@ -173,6 +173,22 @@ class UsbPort extends AsyncDataSinkSource {
     return await _channel.invokeMethod("write", {"data": data});
   }
 
+  /// Writes [data] in chunks of [chunkSize] bytes straight to the device and
+  /// holds back while the device has sent XOFF (0x13) until it sends XON
+  /// (0x11). Completes once the device took every byte; fails if the port
+  /// closes first. Android only.
+  Future<void> writeFlowControlled(Uint8List data, {int chunkSize = 4096}) async {
+    await _channel.invokeMethod("writeFlowControlled", {"data": data, "chunkSize": chunkSize});
+  }
+
+  /// Resets the device's USB port (USBDEVFS_RESET), as if it were unplugged
+  /// and plugged in again. The device re-enumerates, so this port must be
+  /// closed and the device opened again. Returns 0 or a negative errno.
+  /// Android only.
+  Future<int> resetDevice() async {
+    return await _channel.invokeMethod("resetDevice");
+  }
+
   /// Sets the port parameters to the requested values.
   ///
   /// ```dart
